@@ -1,13 +1,13 @@
 import { Star } from "lucide-react";
+import googleReviews from "../data/google-reviews.json";
 
-// Exact port of the original Lovable "Loved across Toronto" reviews section
-// (src/routes/index.tsx). Three static cream cards, no carousel. Copy verbatim,
-// including the attribution dash and "via Google".
-const REVIEWS = [
-  { name: "Aarav S.", text: "The Hyderabadi biryani transports you home. Easily the best in Toronto.", rating: 5 },
-  { name: "Maya L.", text: "Beautiful room, warm service, and the masala dosa is perfection.", rating: 5 },
-  { name: "Daniel K.", text: "Refined, modern, and deeply authentic. A new downtown favourite.", rating: 5 },
-];
+// "Loved across Toronto" reviews section — fed by the Google Places API via
+// src/data/google-reviews.json, which a daily job refreshes (once a day) from
+// Place Details: overall rating, total review count and Google's returned
+// reviews, rendered as-is per Google's display rules. The site itself makes
+// no live API calls; if the daily refresh ever fails, the last good snapshot
+// simply stays up.
+const data = googleReviews;
 
 export default function ReviewsCarousel() {
   return (
@@ -17,19 +17,37 @@ export default function ReviewsCarousel() {
       <div className="container-x relative z-10">
         <div className="text-center mb-14">
           <h2 className="font-serif text-4xl md:text-6xl mt-3">Loved across Toronto.</h2>
+          <div className="mt-5 flex items-center justify-center gap-2 text-saffron">
+            <span className="flex gap-1">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-5 fill-current" />
+              ))}
+            </span>
+            <span className="text-beige text-lg">
+              {data.rating.toFixed(1)} · {data.count} reviews on Google
+            </span>
+          </div>
         </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {REVIEWS.map((r) => (
-            <figure key={r.name} className="exotic-border corner-ornaments p-8 bg-beige border-saffron text-olive shadow-[inset_0_0_0_1px_rgba(179,101,18,0.2),0_0_25px_-8px_rgba(179,101,18,0.22)] hover:-translate-y-1 hover:shadow-[inset_0_0_0_1px_rgba(179,101,18,0.2),0_10px_40px_-10px_rgba(179,101,18,0.25)] transition-all duration-300">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {data.reviews.map((r, idx) => (
+            <figure key={`${r.name}-${idx}`} className="exotic-border corner-ornaments p-8 bg-beige border-saffron text-olive shadow-[inset_0_0_0_1px_rgba(179,101,18,0.2),0_0_25px_-8px_rgba(179,101,18,0.22)] hover:-translate-y-1 hover:shadow-[inset_0_0_0_1px_rgba(179,101,18,0.2),0_10px_40px_-10px_rgba(179,101,18,0.25)] transition-all duration-300">
               <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
               <div className="flex gap-1 text-saffron">
                 {Array.from({ length: r.rating }).map((_, i) => <Star key={i} className="size-4 fill-current" />)}
               </div>
-              <blockquote className="mt-5 font-serif text-xl leading-snug">"{r.text}"</blockquote>
-              <figcaption className="mt-6 text-sm text-olive/80">— {r.name}, via Google</figcaption>
+              <blockquote className="mt-5 font-serif text-xl leading-snug whitespace-pre-line">"{r.text}"</blockquote>
+              <figcaption className="mt-6 text-sm text-olive/80">
+                — {r.name}, via Google{r.when ? ` · ${r.when}` : ""}
+              </figcaption>
             </figure>
           ))}
         </div>
+        <p className="mt-10 text-center text-sm text-beige/60">
+          Reviews from Google ·{" "}
+          <a href={data.mapsUri} target="_blank" rel="noopener noreferrer" className="text-saffron hover:underline">
+            Read all {data.count} reviews
+          </a>
+        </p>
       </div>
     </section>
   );
