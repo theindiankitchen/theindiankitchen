@@ -1,0 +1,233 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Indian Catering in Toronto | The Indian Kitchen — Corporate & Event Catering";
+const description =
+  "Indian catering in Toronto for offices, weddings & celebrations. Hyderabadi biryani trays, South Indian favourites, veg & halal options — packages from $18/person, 15 to 500 guests. Call (289) 422-1215.";
+
+const ENQUIRY_URL = "/catering#inquiry";
+
+const packages = [
+  {
+    price: "18",
+    name: "Lunch Box",
+    desc: "Per person · individual boxes for office lunches",
+  },
+  {
+    price: "29",
+    name: "Team Buffet",
+    desc: "Per person · buffet-style for teams & events",
+  },
+  {
+    price: "34",
+    name: "Celebration Feast",
+    desc: "Per person · full spread for celebrations",
+  },
+];
+
+const occasions = [
+  {
+    name: "Corporate lunches",
+    desc: "Office lunch boxes and team buffets delivered across Midtown, North York and downtown Toronto — biryani trays, curries, fresh roti and dessert, ready to serve.",
+  },
+  {
+    name: "Weddings & celebrations",
+    desc: "Full-spread catering for weddings, birthdays and family celebrations, cooked fresh on the day in the Hyderabadi and South Indian styles your guests grew up with.",
+  },
+  {
+    name: "Bulk biryani orders",
+    desc: "Our dum biryanis travel well in bulk trays — Chicken Donne, Hyderabadi Chicken Dum and Mutton Dum — for office events, community gatherings and house parties.",
+  },
+];
+
+const favourites = [
+  "Hyderabadi Chicken Dum Biryani trays",
+  "Chicken Donne Biryani trays",
+  "Paneer Butter Masala",
+  "Spinach Dal & seasonal curries",
+  "Classic Roti & Malabar Parota",
+  "Benne Dosa & Masala Dosa",
+  "Gulab Jamun & Qubani Ka Meetha",
+  "Madras Filter Coffee & Masala Chai",
+];
+
+const faqs = [
+  {
+    q: "How much does Indian catering cost in Toronto?",
+    a: "Our packages are per person: $18 for individual Lunch Boxes, $29 for a Team Buffet and $34 for a Celebration Feast. Final pricing depends on your menu and guest count — call (289) 422-1215 for a tailored quote.",
+  },
+  {
+    q: "What is the minimum order for catering?",
+    a: "We cater events from 15 to 500 guests. For smaller groups, call us — bulk biryani trays are often the best fit.",
+  },
+  {
+    q: "Do you offer vegetarian, vegan and halal options?",
+    a: "Yes. Vegetarian menus are a strength of our kitchen — paneer, dal and vegetable dishes alongside the biryanis — and halal options are available. Tell us your requirements when you enquire.",
+  },
+  {
+    q: "Which areas do you deliver catering to?",
+    a: "We are at Yonge & Lawrence and deliver across Midtown, North York and downtown Toronto. For large events further out, call ahead and we will plan it with you.",
+  },
+  {
+    q: "How do I book catering?",
+    a: "Call (289) 422-1215 or send the enquiry form on our catering page. Share your date, guest count and any dietary needs, and our team will reply within one business day with a tailored proposal.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} ogImage="/assets/new-images/TheIndianKitchenBiryaniAndDosa_HydChickenDumBiryani.webp">
+  <Fragment slot="hero">
+    {/* BRAND HEADER: official logo on olive, matching the site footer pattern. */}
+    <section class="text-center pt-24 pb-2" style="background-color: var(--olive);">
+      <img
+        src="/assets/official-logo.png"
+        alt="The Indian Kitchen, Biryani and Dosa"
+        class="mx-auto h-24 md:h-28 w-auto max-w-[80vw] object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+      />
+      <p class="mt-3 text-[11px] uppercase tracking-[0.34em] text-saffron">3334 Yonge St · Yonge &amp; Lawrence, Toronto</p>
+    </section>
+
+    {/* HERO */}
+    <section class="reveal-hero flex items-center justify-center text-center" style="background-color: var(--olive);">
+      <div class="container-x relative z-10 max-w-3xl pt-10 pb-4">
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.05]">
+          Indian Catering in <span class="text-saffron">Toronto</span>
+        </h1>
+        <p class="mt-6 text-beige/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          Hyderabadi dum biryani, South Indian favourites and rich curries, cooked fresh on the
+          day for offices, weddings and celebrations — from 15 to 500 guests, delivered across
+          Midtown, North York and downtown Toronto.
+        </p>
+        <p class="mt-5 text-saffron tracking-[0.2em]">★★★★★ <span class="text-beige/85 tracking-normal">Rated 4.9 on Google · 583 reviews</span></p>
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+          <a href="tel:+12894221215" class="btn-arch btn-arch--solid">
+            <span class="btn-arch__label">Call (289) 422-1215</span>
+          </a>
+          <a href={ENQUIRY_URL} class="btn-arch">
+            <span class="btn-arch__label">Start Your Enquiry</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+
+  {/* PACKAGES */}
+  <section class="relative py-16 md:py-20 bg-cream-pattern text-olive">
+    <div class="container-x">
+      <div class="text-center">
+        <span class="text-[11px] uppercase tracking-[0.4em] text-saffron">Catering Packages</span>
+        <h2 class="font-serif text-3xl md:text-5xl mt-4 text-olive">Simple per-person pricing.</h2>
+        <p class="mt-4 text-olive/75 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          Corporate lunches, weddings &amp; family events — from 15 to 500 guests. Vegetarian &amp;
+          halal options.
+        </p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-5 max-w-4xl mx-auto">
+        {packages.map((pk) => (
+          <div class="rounded-[1.6rem] ring-1 ring-saffron/25 bg-white p-8 text-center">
+            <div class="font-serif text-4xl text-olive">${pk.price}</div>
+            <div class="mt-2 text-[11px] uppercase tracking-[0.3em] text-saffron">{pk.name}</div>
+            <p class="mt-3 text-olive/70 text-sm leading-relaxed">{pk.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <a href="tel:+12894221215" class="btn-arch btn-arch--solid">
+          <span class="btn-arch__label">Call (289) 422-1215</span>
+        </a>
+        <a href={ENQUIRY_URL} class="btn-arch">
+          <span class="btn-arch__label">Start Your Enquiry</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* OCCASIONS */}
+  <section class="relative py-16 md:py-20 bg-cream-pattern text-olive">
+    <div class="container-x">
+      <div class="text-center">
+        <span class="text-[11px] uppercase tracking-[0.4em] text-saffron">What We Cater</span>
+        <h2 class="font-serif text-3xl md:text-5xl mt-4 text-olive">Built for your event</h2>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        {occasions.map((o) => (
+          <article class="rounded-[1.6rem] ring-1 ring-saffron/25 bg-white p-8">
+            <h3 class="font-serif text-2xl text-olive">{o.name}</h3>
+            <p class="mt-3 text-olive/70 text-sm leading-relaxed">{o.desc}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-10 max-w-4xl mx-auto rounded-[1.6rem] ring-1 ring-saffron/25 bg-white px-8 py-7">
+        <h3 class="font-serif text-2xl text-olive text-center">Catering favourites</h3>
+        <ul class="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-olive/80">
+          {favourites.map((f) => <li class="py-1 border-b border-saffron/10">{f}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* WHY US */}
+  <section class="relative py-16 md:py-20 text-center" style="background-color: var(--olive);">
+    <div class="container-x max-w-3xl">
+      <h2 class="font-serif text-3xl md:text-5xl text-beige">Cooked fresh, served with care</h2>
+      <p class="mt-5 text-beige/80 text-base md:text-lg leading-relaxed">
+        Nothing is held or reheated — your event's food is cooked on the day, in the same kitchen
+        our dine-in guests rate 4.9 on Google. Tell us your guest count, spice level and dietary
+        needs when you call ahead, and we will plan portions and dishes around your group.
+        Vegetarian, vegan-friendly and halal options are always available.
+      </p>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="relative py-16 md:py-20 bg-cream-pattern text-olive">
+    <div class="container-x max-w-3xl">
+      <h2 class="font-serif text-3xl md:text-5xl text-center text-olive">Questions</h2>
+      <div class="mt-8">
+        {faqs.map((f) => (
+          <div class="mt-7">
+            <h3 class="font-serif text-xl text-olive">{f.q}</h3>
+            <p class="mt-2 text-olive/75 leading-relaxed">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* VISIT OR ENQUIRE */}
+  <section class="relative py-16 md:py-20 text-center" style="background-color: var(--olive);">
+    <div class="container-x">
+      <h2 class="font-serif text-3xl md:text-5xl text-beige">Plan your event</h2>
+      <p class="mt-5 text-beige/80 leading-relaxed">
+        The Indian Kitchen — 3334 Yonge St, North York, Toronto, ON M4N 2M4<br />
+        Open 11 AM – 11 PM · Closed Tuesdays<br />
+        <a href="tel:+12894221215" class="text-saffron hover:underline">Call (289) 422-1215</a>
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <a href="tel:+12894221215" class="btn-arch btn-arch--solid">
+          <span class="btn-arch__label">Call (289) 422-1215</span>
+        </a>
+        <a href={ENQUIRY_URL} class="btn-arch">
+          <span class="btn-arch__label">Start Your Enquiry</span>
+        </a>
+      </div>
+      <p class="mt-8 text-beige/60 text-sm">
+        Also explore: <a href="/biryani-toronto" class="text-saffron hover:underline">Hyderabadi Dum Biryani in Toronto</a>
+        <span class="text-beige/30 mx-1">·</span>
+        <a href="/dosa-toronto" class="text-saffron hover:underline">Dosa &amp; Benne Dosa in Toronto</a>
+      </p>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+</BaseLayout>
