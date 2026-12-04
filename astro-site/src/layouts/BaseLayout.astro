@@ -123,7 +123,7 @@ const restaurantJsonLd = {
       <span class="promo-snow" style="--x:95%;--d:0.2s;--t:8.2s;--s:9px">❄</span>
       <div class="container-x relative flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-4 md:py-5 text-center">
         <p class="text-base md:text-xl font-medium tracking-wide">
-          🎄 Holiday Special — <strong class="font-bold">10% OFF orders $70+</strong> (before tax) when you order direct · Dec 5 – Jan 5
+          🎄 Holiday Special — <strong class="font-bold">10% OFF orders $70+</strong> (before tax) when you order direct · Dec 4 – Jan 5
         </p>
         <a
           href="https://theindiankitchen.bycalibre.ca/menu"
@@ -326,17 +326,17 @@ const restaurantJsonLd = {
         <h2 class="holiday-popup-title">HOLIDAY SPECIAL</h2>
         <p class="holiday-popup-offer">10% OFF orders $70+</p>
         <p class="holiday-popup-sub">(before tax) when you order direct</p>
-        <p class="holiday-popup-dates">Dec 5 – Jan 5 · Pickup &amp; delivery via our website</p>
+        <p class="holiday-popup-dates">Dec 4 – Jan 5 · Pickup &amp; delivery via our website</p>
         <a class="holiday-popup-btn" href="https://theindiankitchen.bycalibre.ca/menu">Order Now</a>
         <button class="holiday-popup-nothanks" type="button" data-holiday-close>No thanks, just browsing</button>
       </div>
     </div>
     <script is:inline>
-      // Holiday offer window (Toronto): Dec 5, 2026 00:00 EST to Jan 6, 2027 00:00 EST.
+      // Holiday offer window (Toronto): Dec 4, 2026 00:00 EST to Jan 6, 2027 00:00 EST (turned on a day early, Dec 4, at Aravind's direction).
       // Outside the window the banner and popup are removed from the page entirely,
       // so both switch off by themselves after Jan 5 even if the code stays.
       (function () {
-        var start = new Date("2026-12-05T00:00:00-05:00");
+        var start = new Date("2026-12-04T00:00:00-05:00");
         var end = new Date("2027-01-06T00:00:00-05:00");
         var now = new Date();
         var banner = document.getElementById("holiday-banner");
