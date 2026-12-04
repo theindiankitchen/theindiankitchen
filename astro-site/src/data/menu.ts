@@ -80,6 +80,9 @@ export const CATEGORIES: MenuCategory[] = [
       { name: "Cut Mirchi Crispy", desc: "Long chilies, slit, stuffed, dipped and fried.", price: "8.99", spice: 3, veg: true, image: "/assets/dishes/cut-mirchi.jpg" },
       { name: "Stuffed Bajji (4pcs)", desc: "Stuffed bajji fritters, crisp shell, soft heart.", price: "10.99", spice: 2, veg: true, image: "/assets/dishes/stuffed-bajji.jpg" },
       { name: "Osmania Biscuits (2pcs)", desc: "Hyderabad Irani cafe staple, buttery, salty-sweet.", price: "1.99", spice: 0, veg: true, image: "/assets/dishes/osmania-biscuits.jpg" },
+      { name: "Veg Puff", desc: "Flaky, golden-brown puff pastry baked fresh and filled with a savoury mix of potatoes, peas, carrots and onions, lightly spiced with Indian masala. Crisp on the outside, soft and flavourful inside — the perfect tea-time snack.", price: "4.99", spice: 1, veg: true, image: "/assets/dishes/veg-puff.svg" },
+      { name: "Egg Puff", desc: "A classic Indian bakery favourite — buttery, flaky puff pastry wrapped around a spiced boiled egg with a touch of onion masala and black pepper. Golden, crisp and satisfying in every bite.", price: "5.99", spice: 1, veg: false, image: "/assets/dishes/egg-puff.svg" },
+      { name: "Chicken Puff", desc: "Golden, flaky puff pastry filled with tender chicken pieces cooked in a flavourful onion-tomato masala with ginger, garlic and warm Indian spices. Crisp, hearty and mildly spicy — a filling snack any time of day.", price: "6.99", spice: 2, veg: false, image: "/assets/dishes/chicken-puff.svg" },
     ],
   },
   {
