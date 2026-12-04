@@ -107,6 +107,275 @@ const restaurantJsonLd = {
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
+    {/* Holiday offer strip + popup (Dec 5, 2026 – Jan 5, 2027): site-wide. Both are date-gated by the inline script below — hidden before Dec 5 and auto-removed after Jan 5, 2027. Code can be deleted any time after Jan 5, 2027. */}
+    <div class="promo-banner" id="holiday-banner">
+      <span class="promo-snow" style="--x:3%;--d:0s;--t:6.5s;--s:11px">❄</span>
+      <span class="promo-snow" style="--x:11%;--d:1.8s;--t:8s;--s:8px">❄</span>
+      <span class="promo-snow" style="--x:19%;--d:0.9s;--t:7s;--s:13px">❄</span>
+      <span class="promo-snow" style="--x:28%;--d:2.6s;--t:9s;--s:7px">❄</span>
+      <span class="promo-snow" style="--x:37%;--d:0.4s;--t:6s;--s:10px">❄</span>
+      <span class="promo-snow" style="--x:46%;--d:3.1s;--t:8.5s;--s:8px">❄</span>
+      <span class="promo-snow" style="--x:55%;--d:1.2s;--t:7.4s;--s:12px">❄</span>
+      <span class="promo-snow" style="--x:63%;--d:2.2s;--t:6.8s;--s:7px">❄</span>
+      <span class="promo-snow" style="--x:71%;--d:0.6s;--t:8.8s;--s:11px">❄</span>
+      <span class="promo-snow" style="--x:79%;--d:2.9s;--t:7.2s;--s:8px">❄</span>
+      <span class="promo-snow" style="--x:87%;--d:1.5s;--t:6.2s;--s:12px">❄</span>
+      <span class="promo-snow" style="--x:95%;--d:0.2s;--t:8.2s;--s:9px">❄</span>
+      <div class="container-x relative flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-4 md:py-5 text-center">
+        <p class="text-base md:text-xl font-medium tracking-wide">
+          🎄 Holiday Special — <strong class="font-bold">10% OFF orders $70+</strong> (before tax) when you order direct · Dec 5 – Jan 5
+        </p>
+        <a
+          href="https://theindiankitchen.bycalibre.ca/menu"
+          class="inline-block rounded-full bg-olive px-6 py-2 text-sm md:text-base font-semibold uppercase tracking-[0.14em] text-beige transition hover:opacity-90"
+        >
+          Order Now
+        </a>
+      </div>
+      <div class="promo-lights" aria-hidden="true"></div>
+    </div>
+    <style>
+      .promo-banner {
+        position: relative;
+        overflow: hidden;
+        color: #e1c7ae;
+        background: linear-gradient(90deg, #97520f 0%, #b36512 35%, #bb6e17 50%, #b36512 65%, #97520f 100%);
+      }
+      .promo-snow {
+        position: absolute;
+        top: -18px;
+        left: var(--x);
+        font-size: var(--s);
+        line-height: 1;
+        color: #fff;
+        opacity: 0.7;
+        pointer-events: none;
+        animation: promo-snowfall var(--t) linear infinite;
+        animation-delay: var(--d);
+      }
+      @keyframes promo-snowfall {
+        0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+        50% { transform: translate3d(9px, 62px, 0) rotate(160deg); }
+        100% { transform: translate3d(-4px, 128px, 0) rotate(320deg); }
+      }
+      .promo-lights {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 1px;
+        height: 10px;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle at 8px 50%, #e8c88f 2.5px, transparent 4px),
+          radial-gradient(circle at 30px 50%, #c96f52 2.5px, transparent 4px),
+          radial-gradient(circle at 52px 50%, #93a983 2.5px, transparent 4px),
+          radial-gradient(circle at 74px 50%, #e1c7ae 2.5px, transparent 4px);
+        background-size: 88px 10px;
+        background-repeat: repeat-x;
+        opacity: 0.55;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .promo-snow { animation: none; }
+      }
+
+      /* Holiday popup */
+      .holiday-popup {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .holiday-popup[hidden] { display: none; }
+      .holiday-popup-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(4, 8, 4, 0.62);
+      }
+      .holiday-popup-card {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        max-width: 620px;
+        background: #0b1f0c;
+        border: 3px solid #b36512;
+        border-radius: 18px;
+        color: #e1c7ae;
+        text-align: center;
+        padding: 52px 28px 34px;
+        box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+      }
+      .holiday-popup-lights {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 5px;
+        height: 10px;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle at 8px 50%, #e8c88f 2.5px, transparent 4px),
+          radial-gradient(circle at 32px 50%, #c96f52 2.5px, transparent 4px),
+          radial-gradient(circle at 56px 50%, #93a983 2.5px, transparent 4px),
+          radial-gradient(circle at 80px 50%, #e1c7ae 2.5px, transparent 4px);
+        background-size: 96px 10px;
+        background-repeat: repeat-x;
+        opacity: 0.6;
+      }
+      .holiday-popup-snow {
+        position: absolute;
+        top: -16px;
+        left: var(--x);
+        font-size: var(--s);
+        line-height: 1;
+        color: #fff;
+        opacity: 0.55;
+        pointer-events: none;
+        animation: holiday-popup-snowfall var(--t) linear infinite;
+        animation-delay: var(--d);
+      }
+      @keyframes holiday-popup-snowfall {
+        0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+        50% { transform: translate3d(8px, 190px, 0) rotate(160deg); }
+        100% { transform: translate3d(-4px, 400px, 0) rotate(320deg); }
+      }
+      .holiday-popup-close {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        background: none;
+        border: none;
+        color: rgba(225, 199, 174, 0.85);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 6px;
+      }
+      .holiday-popup-close:hover { color: #e1c7ae; }
+      .holiday-popup-title {
+        font-family: "Cinzel", serif;
+        font-weight: 700;
+        font-size: clamp(26px, 5.4vw, 38px);
+        letter-spacing: 0.14em;
+        margin: 0;
+      }
+      .holiday-popup-offer {
+        font-family: "Cinzel", serif;
+        font-weight: 700;
+        font-size: clamp(34px, 7.4vw, 54px);
+        letter-spacing: 0.02em;
+        color: #d8a45e;
+        margin: 14px 0 0;
+      }
+      .holiday-popup-sub {
+        font-size: clamp(16px, 3.4vw, 20px);
+        font-weight: 500;
+        margin: 16px 0 0;
+      }
+      .holiday-popup-dates {
+        font-size: clamp(14px, 3vw, 17px);
+        color: rgba(225, 199, 174, 0.78);
+        margin: 8px 0 0;
+      }
+      .holiday-popup-btn {
+        display: inline-block;
+        margin-top: 26px;
+        background: #b36512;
+        color: #e1c7ae;
+        font-weight: 700;
+        font-size: clamp(16px, 3.4vw, 19px);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 17px 52px;
+        border-radius: 10px;
+        transition: opacity 0.2s ease;
+      }
+      .holiday-popup-btn:hover { opacity: 0.9; }
+      .holiday-popup-nothanks {
+        display: block;
+        margin: 20px auto 0;
+        background: none;
+        border: none;
+        color: rgba(225, 199, 174, 0.72);
+        font-size: 15px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .holiday-popup-nothanks:hover { color: #e1c7ae; }
+      @media (prefers-reduced-motion: reduce) {
+        .holiday-popup-snow { animation: none; }
+      }
+    </style>
+
+    {/* Holiday offer popup: no brand name on the card (per Aravind, Dec 4, 2026), large offer type. Behaviour + dates are gated by the inline script right below. */}
+    <div class="holiday-popup" id="holiday-popup" role="dialog" aria-modal="true" aria-label="Holiday special offer" hidden>
+      <div class="holiday-popup-backdrop" data-holiday-close></div>
+      <div class="holiday-popup-card">
+        <div class="holiday-popup-lights" aria-hidden="true"></div>
+        <span class="holiday-popup-snow" style="--x:6%;--d:0s;--t:9s;--s:11px" aria-hidden="true">❄</span>
+        <span class="holiday-popup-snow" style="--x:22%;--d:2.4s;--t:11s;--s:8px" aria-hidden="true">❄</span>
+        <span class="holiday-popup-snow" style="--x:41%;--d:1.1s;--t:10s;--s:12px" aria-hidden="true">❄</span>
+        <span class="holiday-popup-snow" style="--x:60%;--d:3.2s;--t:9.5s;--s:8px" aria-hidden="true">❄</span>
+        <span class="holiday-popup-snow" style="--x:78%;--d:0.6s;--t:11.5s;--s:11px" aria-hidden="true">❄</span>
+        <span class="holiday-popup-snow" style="--x:92%;--d:1.9s;--t:10.5s;--s:9px" aria-hidden="true">❄</span>
+        <button class="holiday-popup-close" type="button" data-holiday-close aria-label="Close">✕</button>
+        <h2 class="holiday-popup-title">HOLIDAY SPECIAL</h2>
+        <p class="holiday-popup-offer">10% OFF orders $70+</p>
+        <p class="holiday-popup-sub">(before tax) when you order direct</p>
+        <p class="holiday-popup-dates">Dec 5 – Jan 5 · Pickup &amp; delivery via our website</p>
+        <a class="holiday-popup-btn" href="https://theindiankitchen.bycalibre.ca/menu">Order Now</a>
+        <button class="holiday-popup-nothanks" type="button" data-holiday-close>No thanks, just browsing</button>
+      </div>
+    </div>
+    <script is:inline>
+      // Holiday offer window (Toronto): Dec 5, 2026 00:00 EST to Jan 6, 2027 00:00 EST.
+      // Outside the window the banner and popup are removed from the page entirely,
+      // so both switch off by themselves after Jan 5 even if the code stays.
+      (function () {
+        var start = new Date("2026-12-05T00:00:00-05:00");
+        var end = new Date("2027-01-06T00:00:00-05:00");
+        var now = new Date();
+        var banner = document.getElementById("holiday-banner");
+        var popup = document.getElementById("holiday-popup");
+        if (now < start || now >= end) {
+          if (banner) banner.remove();
+          if (popup) popup.remove();
+          return;
+        }
+        if (!popup) return;
+        var KEY = "tik-holiday-popup-last-shown";
+        var today = now.toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+        var last = null;
+        try { last = window.localStorage.getItem(KEY); } catch (e) {}
+        if (last === today) { popup.remove(); return; }
+        var closed = false;
+        function closePopup() {
+          if (closed) return;
+          closed = true;
+          popup.hidden = true;
+          document.body.style.overflow = "";
+          document.removeEventListener("keydown", onKey);
+        }
+        function onKey(e) { if (e.key === "Escape") closePopup(); }
+        function showPopup() {
+          if (closed || !document.body.contains(popup)) return;
+          popup.hidden = false;
+          document.body.style.overflow = "hidden";
+          try { window.localStorage.setItem(KEY, today); } catch (e) {}
+          document.addEventListener("keydown", onKey);
+        }
+        var closers = popup.querySelectorAll("[data-holiday-close]");
+        for (var i = 0; i < closers.length; i++) {
+          closers[i].addEventListener("click", closePopup);
+        }
+        window.setTimeout(showPopup, 7000);
+      })();
+    </script>
+
     <SiteHeader client:load />
 
     <slot name="hero" />
