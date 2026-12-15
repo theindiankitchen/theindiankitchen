@@ -3,6 +3,7 @@ import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.tsx";
 import Footer from "../components/Footer.astro";
 import CookieNotice from "../components/CookieNotice.astro";
+import googleReviews from "../data/google-reviews.json";
 
 export interface Props {
   title: string;
@@ -52,7 +53,22 @@ const restaurantJsonLd = {
       closes: "23:00",
     },
   ],
-  sameAs: ["https://www.instagram.com/theindiankitchen.ca"],
+  sameAs: [
+    "https://www.instagram.com/theindiankitchen.ca",
+    "https://maps.google.com/?cid=2374240412864364809",
+  ],
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 43.73146,
+    longitude: -79.40411,
+  },
+  hasMenu: new URL("/menu/", site).href,
+  acceptsReservations: true,
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: googleReviews.rating,
+    reviewCount: googleReviews.count,
+  },
 };
 ---
 
